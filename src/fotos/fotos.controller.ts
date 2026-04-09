@@ -13,11 +13,11 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
-import { join } from 'path';
 import { FotosService } from './fotos.service';
 import { existsSync, mkdirSync } from 'fs';
+import { resolveUploadDir } from '../common/upload-dir';
 
-const uploadDir = join(process.cwd(), 'uploads');
+const uploadDir = resolveUploadDir();
 if (!existsSync(uploadDir)) mkdirSync(uploadDir, { recursive: true });
 
 const storage = diskStorage({

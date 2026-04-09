@@ -4,6 +4,7 @@ import { Repository } from 'typeorm';
 import { Foto } from './entities/foto.entity';
 import * as fs from 'fs';
 import * as path from 'path';
+import { resolveUploadDir } from '../common/upload-dir';
 
 @Injectable()
 export class FotosService {
@@ -13,7 +14,7 @@ export class FotosService {
     @InjectRepository(Foto)
     private readonly repo: Repository<Foto>,
   ) {
-    this.uploadDir = path.join(process.cwd(), 'uploads');
+    this.uploadDir = resolveUploadDir();
     if (!fs.existsSync(this.uploadDir)) {
       fs.mkdirSync(this.uploadDir, { recursive: true });
     }

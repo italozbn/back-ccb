@@ -2,13 +2,15 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ServeStaticModule } from '@nestjs/serve-static';
-import { join } from 'path';
 import { CultosModule } from './cultos/cultos.module';
 import { FotosModule } from './fotos/fotos.module';
 import { MembrosModule } from './membros/membros.module';
 import { ListasPresencaModule } from './listas-presenca/listas-presenca.module';
+import { resolveUploadDir } from './common/upload-dir';
+import { HealthController } from './health.controller';
 
 @Module({
+  controllers: [HealthController],
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRoot({
@@ -27,7 +29,7 @@ import { ListasPresencaModule } from './listas-presenca/listas-presenca.module';
       },
     }),
     ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', 'uploads'),
+      rootPath: resolveUploadDir(),
       serveRoot: '/uploads',
     }),
     CultosModule,
