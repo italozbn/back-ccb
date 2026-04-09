@@ -1,28 +1,21 @@
 services:
-  - type: web
-    name: back-ccb
-    env: node
-    plan: free
-    autoDeploy: true
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm run start:prod
-    healthCheckPath: /api/health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: NODE_VERSION
-        value: 20
-      - key: DB_HOST
-        sync: false
-      - key: DB_PORT
-        value: 3306
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: DB_DATABASE
-        sync: false
-      # Opcional: configure para persistir uploads em disco montado.
-      # Exemplo: /var/data/uploads
-      - key: UPLOAD_DIR
-        sync: false
+- type: web
+  name: back-ccb
+  runtime: node
+  buildCommand: npm ci --include=dev && npm run build
+  startCommand: npm run start:prod
+  envVars:
+  - key: NODE_ENV
+    value: production
+  - key: NPM_CONFIG_PRODUCTION
+    value: "false"
+  - key: DB_DATABASE
+    sync: false
+  - key: DB_PASSWORD
+    sync: false
+  - key: DB_USER
+    sync: false
+  - key: DB_PORT
+    sync: false
+  - key: DB_HOST
+    sync: false
