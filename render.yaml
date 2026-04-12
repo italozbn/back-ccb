@@ -2,7 +2,7 @@ services:
 - type: web
   name: back-ccb
   runtime: node
-  buildCommand: npm i --include=dev && npm run build
+  buildCommand: npm run setup
   startCommand: npm run start:prod
   envVars:
   - key: NODE_ENV
